@@ -70,7 +70,7 @@
       <button class="sw" data-s="stout"><i style="background:#150a06"></i>Nitro stout</button>
     </div>
     <button id="pour">Pour one</button>
-    <div id="ver">v1.4</div>
+    <div id="ver">v1.5</div>
   </div>
 </div>
 
@@ -120,6 +120,7 @@ let foamFrac = 0;                 // foam head thickness as a fraction of H
 let d = 0;                        // liquid plane offset: liquid is where p.g >= d
 let uTop = 0, uFoam = 0, uFull = 0;
 const FILL = 0.84;
+const DRINK_MAX = 0.11;            // fastest drinking speed, in glasses per second (a full pint takes about 8 s)
 let pouring = false, pourT = 0, started = false, emptyShown = true;
 let sensorSeen = false, motionDenied = false, hintDone = false;
 let fizz = 0, glugT = 0, drainRate = 0;
@@ -318,7 +319,7 @@ function step(dt, time) {
   const over = rim - d;
   drainRate = 0;
   if (V > 0 && over > 0) {
-    drainRate = Math.min(0.7, 3 * over / H + 0.02);
+    drainRate = Math.min(DRINK_MAX, 0.5 * over / H + 0.008);
     V -= drainRate * dt;
     if (V < 0.003) V = 0;
   }
@@ -349,7 +350,7 @@ function step(dt, time) {
   }
 
   // sound
-  if (drainRate > 0.04) { glugT -= dt; if (glugT <= 0) { glug(); glugT = 0.26 + Math.random() * 0.16; } }
+  if (drainRate > 0.02) { glugT -= dt; if (glugT <= 0) { glug(); glugT = 0.42 + Math.random() * 0.3; } }
   else glugT = 0.05;
   setPourSound(pouring);
 }

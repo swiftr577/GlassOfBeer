@@ -19,52 +19,78 @@
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
   #stage{position:absolute;left:50%;top:50%;overflow:hidden;transform-origin:50% 50%}
   canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  button{touch-action:manipulation}
 
   #panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
-    justify-content:center;gap:18px;text-align:center;padding:24px 32px;box-sizing:border-box;
+    justify-content:center;gap:16px;text-align:center;padding:24px 28px;box-sizing:border-box;
     background:radial-gradient(120% 80% at 50% 45%,rgba(13,9,6,.5),rgba(13,9,6,.9));
-    transition:opacity .5s}
-  #panel.hide{opacity:0;pointer-events:none}
+    transition:opacity .45s,visibility .45s}
+  #panel.hide{opacity:0;visibility:hidden;pointer-events:none}
+  #panel.live{background:rgba(13,9,6,.82)}
   .logo{width:92px;height:92px;border-radius:22%;flex:none;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
   h1{font:italic 600 68px/1 Georgia,"Times New Roman",serif;margin:0;letter-spacing:-1px;
     color:#ffd98a;text-shadow:0 2px 24px rgba(255,170,40,.35)}
-  #sub{margin:0;font-size:17px;line-height:1.4;opacity:.8;max-width:17em;text-wrap:balance}
-  #pour{appearance:none;-webkit-appearance:none;border:0;border-radius:999px;padding:17px 38px;
+  #sub{margin:0;font-size:17px;line-height:1.4;opacity:.85;max-width:18em;text-wrap:balance}
+  #pour{appearance:none;-webkit-appearance:none;border:0;border-radius:999px;padding:17px 34px;flex:none;
     font:600 18px/1 inherit;font-family:inherit;color:#2a1600;
     background:linear-gradient(#ffd767,#f0a010);
     box-shadow:0 8px 28px rgba(240,160,16,.35),inset 0 1px 0 rgba(255,255,255,.6)}
   #pour:active{transform:scale(.97)}
-  .tabs{display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.08)}
-  .tab{appearance:none;-webkit-appearance:none;border:0;border-radius:999px;padding:8px 18px;
-    font:600 14px/1 inherit;font-family:inherit;color:#f6ead4;background:transparent;opacity:.7}
-  .tab[aria-pressed="true"]{background:rgba(255,217,138,.22);color:#ffe2a6;opacity:1}
-  .styles{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:7px;max-width:346px;min-height:126px}
+  #note{margin:-6px 0 0;font-size:13px;line-height:1.35;opacity:.75;max-width:21em;text-wrap:balance}
+  #note:empty{display:none}
+  #empty{appearance:none;-webkit-appearance:none;background:none;border:0;color:#f6ead4;opacity:.8;flex:none;
+    font:500 15px/1 inherit;font-family:inherit;text-decoration:underline;min-height:44px;padding:0 14px;margin:-10px 0}
+  #empty[hidden]{display:none}
+  #sound{appearance:none;-webkit-appearance:none;position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));
+    min-height:44px;padding:0 15px;border-radius:999px;font:500 14px/1 inherit;font-family:inherit;
+    color:#f6ead4;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.16)}
+  .tabs{display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.08);flex:none}
+  .tab{appearance:none;-webkit-appearance:none;border:0;border-radius:999px;min-height:44px;padding:0 20px;
+    font:600 15px/1 inherit;font-family:inherit;color:#f6ead4;background:transparent;opacity:.75}
+  .tab[aria-pressed="true"]{background:rgba(255,217,138,.24);color:#ffe2a6;opacity:1}
+  .styles{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:6px;max-width:350px;
+    flex:none;min-height:244px}
   .sw[hidden]{display:none}
-  .sw{appearance:none;-webkit-appearance:none;display:flex;align-items:center;gap:8px;
-    padding:7px 11px 7px 8px;border-radius:999px;font:500 13px/1 inherit;font-family:inherit;
+  .sw{appearance:none;-webkit-appearance:none;display:flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;
+    padding:0 14px 0 10px;border-radius:999px;font:500 15px/1 inherit;font-family:inherit;
     color:#f6ead4;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14)}
-  .sw i{width:16px;height:16px;border-radius:50%;display:block;
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
-  .sw[aria-pressed="true"]{border-color:#ffd98a;background:rgba(255,217,138,.14)}
-  #ver{position:absolute;bottom:18px;left:0;right:0;font-size:11px;opacity:.35}
+  .sw i{width:16px;height:16px;border-radius:50%;display:block;flex:none;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+  .sw[aria-pressed="true"]{background:#ffd98a;border-color:#ffd98a;color:#2a1600;font-weight:600}
+  .sw[aria-pressed="true"] i{box-shadow:inset 0 0 0 1.5px rgba(42,22,0,.55)}
+  #ver{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));left:0;right:0;font-size:11px;opacity:.6;padding:0 24px}
 
-  #hint{position:absolute;left:0;right:0;bottom:84px;text-align:center;font-size:15px;
-    font-weight:500;opacity:0;transition:opacity .6s;pointer-events:none;padding:0 28px;
-    text-shadow:0 1px 8px rgba(0,0,0,.7)}
-  #hint.show{opacity:.95}
-  #refill{appearance:none;-webkit-appearance:none;position:absolute;right:18px;bottom:24px;
-    width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;
-    border:1px solid rgba(255,255,255,.28);font-size:22px;line-height:1;padding:0;
-    opacity:0;pointer-events:none;transition:opacity .4s}
-  #refill.show{opacity:.75;pointer-events:auto}
+  #hint{position:absolute;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);
+    width:max-content;max-width:calc(100% - 56px);box-sizing:border-box;text-align:center;font-size:15px;
+    font-weight:500;line-height:1.3;padding:10px 16px;border-radius:22px;background:rgba(13,9,6,.78);
+    opacity:0;transition:opacity .5s;pointer-events:none}
+  #hint.show{opacity:1}
+  .fab{appearance:none;-webkit-appearance:none;position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));
+    height:46px;border-radius:23px;background:rgba(13,9,6,.62);color:#fff;border:1px solid rgba(255,255,255,.3);
+    font:600 15px/1 inherit;font-family:inherit;padding:0 17px;
+    opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility .35s}
+  .fab.show{opacity:.92;visibility:visible;pointer-events:auto}
+  #refill{right:18px;width:46px;padding:0 0 3px;font-size:28px;font-weight:300}
+  #menu{left:18px}
+
+  @media (max-height:740px){
+    .logo{width:56px;height:56px} h1{font-size:48px} #panel{gap:11px;padding:14px 24px}
+    #panel.live .logo{display:none}
+  }
+  @media (max-height:600px){
+    .logo,#ver{display:none} #panel{gap:9px;padding:10px 24px} #sub{font-size:15px}
+    #panel.live #sub{display:none}
+  }
 </style>
 </head>
 <body>
 <div id="stage">
-  <canvas id="c"></canvas>
-  <div id="hint"></div>
-  <button id="refill" aria-label="Top up">&#8635;</button>
+  <canvas id="c" role="img" aria-label="A glass of beer that follows the tilt of the phone"></canvas>
+  <div id="hint" role="status"></div>
+  <button id="menu" class="fab">Drinks</button>
+  <button id="refill" class="fab" aria-label="Top up">+</button>
   <div id="panel">
+    <button id="sound">Sound on</button>
     <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Pint logo">
     <defs>
     <radialGradient id="lg-bg" cx="50%" cy="54%" r="70%">
@@ -124,7 +150,9 @@
       <button class="sw" data-g="soft" data-s="lemonade"><i style="background:#e6f0dc"></i>Lemonade</button>
     </div>
     <button id="pour">Pour one</button>
-    <div id="ver">v1.11</div>
+    <p id="note"></p>
+    <button id="empty" hidden>Empty glass</button>
+    <div id="ver">v2.0</div>
   </div>
 </div>
 
@@ -133,32 +161,34 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const stage = $('stage'), cv = $('c'), ctx = cv.getContext('2d');
-const panel = $('panel'), hint = $('hint'), pourBtn = $('pour'), refillBtn = $('refill');
+const panel = $('panel'), hint = $('hint'), pourBtn = $('pour'), refillBtn = $('refill'), menuBtn = $('menu');
+const emptyBtn = $('empty'), soundBtn = $('sound'), noteEl = $('note'), verEl = $('ver');
+const VERSION = verEl.textContent;
 
 const STYLES = {
-  clear: { beer: ['#f3d868', '#e9c040', '#cf9c1c'], see: 1.6, haze: .4, foam: ['#ffffff', '#f2eddb'], fr: '243,238,220', br: '240,205,80',
+  clear: { beer: ['#f3d868', '#e9c040', '#cf9c1c'], lit: 1, haze: .4, foam: ['#ffffff', '#f2eddb'], fr: '243,238,220', br: '240,205,80',
            thin: '255,250,205', bub: '255,255,255', bubA: .55, bubbles: 1, ib: 1.15, tex: 1, head: .10, headMin: .02, decay: .09, lace: .25 },
-  italian: { beer: ['#f8e9a0', '#f1d970', '#e2bf48'], see: 2.1, haze: .3, foam: ['#ffffff', '#f4f0e2'], fr: '246,242,228', br: '244,222,120',
+  italian: { beer: ['#f8e9a0', '#f1d970', '#e2bf48'], lit: 1, haze: .3, foam: ['#ffffff', '#f4f0e2'], fr: '246,242,228', br: '244,222,120',
            thin: '255,252,225', bub: '255,255,255', bubA: .6, bubbles: 1, bubSz: .8, bubSp: 1.2, ib: 1, tex: 1, head: .10, headMin: .025, decay: .07, lace: .3 },
-  lager: { beer: ['#fbc52f', '#f0a30d', '#c47400'], foam: ['#fbf7ea', '#ecdcb6'], fr: '236,220,182', br: '246,186,40',
+  lager: { beer: ['#fbc52f', '#f0a30d', '#c47400'], lit: .35, foam: ['#fbf7ea', '#ecdcb6'], fr: '236,220,182', br: '246,186,40',
            thin: '255,240,180', bub: '255,255,255', bubA: .38, bubbles: .6, ib: 1, tex: 1, head: .11, headMin: .035, decay: .05, haze: .55, lace: .4 },
   hazy:  { beer: ['#f6c456', '#efaa3a', '#dc9028'], cloud: .9, foam: ['#fdf9ee', '#f0e2bd'], fr: '240,226,190', br: '240,175,60',
            thin: '255,225,150', bub: '255,245,215', bubA: .16, bubbles: .14, ib: .8, tex: .9, head: .11, headMin: .05, decay: .03, haze: .6, lace: .9 },
-  pale:  { beer: ['#f3b338', '#e2951c', '#b96c08'], foam: ['#fcf8ec', '#eedfb8'], fr: '238,223,184', br: '238,170,45',
+  pale:  { beer: ['#f3b338', '#e2951c', '#b96c08'], lit: .35, foam: ['#fcf8ec', '#eedfb8'], fr: '238,223,184', br: '238,170,45',
            thin: '255,225,150', bub: '255,250,230', bubA: .36, bubbles: .5, ib: 1, tex: 1, head: .115, headMin: .05, decay: .03, haze: .55, lace: .85 },
-  wcipa: { beer: ['#f0b23a', '#de941c', '#b97008'], see: .85, foam: ['#fdfaf0', '#efe3c2'], fr: '239,227,194', br: '232,165,45',
+  wcipa: { beer: ['#f0b23a', '#de941c', '#b97008'], lit: 1, foam: ['#fdfaf0', '#efe3c2'], fr: '239,227,194', br: '232,165,45',
            thin: '255,228,160', bub: '255,255,240', bubA: .45, bubbles: .7, ib: 1.05, tex: 1, head: .12, headMin: .055, decay: .025, haze: .45, lace: 1 },
-  dipa:  { beer: ['#e68c2a', '#cf7012', '#a04e04'], foam: ['#faf3e2', '#ead7ae'], fr: '234,215,174', br: '222,130,40',
+  dipa:  { beer: ['#e68c2a', '#cf7012', '#a04e04'], lit: .2, foam: ['#faf3e2', '#ead7ae'], fr: '234,215,174', br: '222,130,40',
            thin: '255,205,140', bub: '255,240,210', bubA: .3, bubbles: .35, ib: .95, tex: 1, head: .125, headMin: .06, decay: .02, haze: .6, lace: 1 },
-  amber: { beer: ['#d8741b', '#b0500d', '#7a3006'], foam: ['#f8f0de', '#e6cfa2'], fr: '230,207,162', br: '205,110,30',
+  amber: { beer: ['#d8741b', '#b0500d', '#7a3006'], lit: .35, foam: ['#f8f0de', '#e6cfa2'], fr: '230,207,162', br: '205,110,30',
            thin: '255,200,140', bub: '255,235,200', bubA: .34, bubbles: .5, ib: .9, tex: 1, head: .10, headMin: .035, decay: .05, haze: .55, lace: .5 },
-  stout: { beer: ['#1a0c08', '#0d0604', '#050202'], nitro: true, stream: '#8f6442', foam: ['#f4e8d0', '#dfc9a2'], fr: '223,201,162', br: '125,85,55',
+  stout: { beer: ['#1a0c08', '#0d0604', '#050202'], nitro: true, stream: '#8f6442', streamEdge: '#5c3b22', foam: ['#f4e8d0', '#dfc9a2'], fr: '223,201,162', br: '125,85,55',
            thin: '150,45,30', bub: '230,190,150', bubA: .2, bubbles: 0, ib: .3, tex: .5, head: .085, headMin: .07, decay: .02, pourHead: .03, haze: .12, lace: .8 },
   // Soft drinks: a fizzy head that collapses in a few seconds, big lively bubbles, no lacing.
-  orange: { beer: ['#ffae24', '#ff8a0c', '#ee6800'], see: .8, foam: ['#fff6e2', '#ffdca6'], fr: '255,224,170', br: '255,150,30',
+  orange: { beer: ['#ffae24', '#ff8a0c', '#ee6800'], lit: 1, foam: ['#fff6e2', '#ffdca6'], fr: '255,224,170', br: '255,150,30',
            thin: '255,215,150', bub: '255,245,220', bubA: .5, bubbles: 1, bubSz: 1.35, bubSp: 1.6, ib: .7, tex: .7,
            head: .07, pourHead: .07, headMin: .006, decay: 1.1, haze: .35, flat: true },
-  cola:   { beer: ['#3c1b0c', '#210e06', '#0e0503'], see: .5, foam: ['#efdfc2', '#cfae7e'], fr: '207,176,128', br: '120,60,25',
+  cola:   { beer: ['#3c1b0c', '#210e06', '#0e0503'], see: .5, stream: '#6b3216', streamEdge: '#2e1408', foam: ['#efdfc2', '#cfae7e'], fr: '207,176,128', br: '120,60,25',
            thin: '200,95,40', bub: '235,190,140', bubA: .42, bubbles: 1, bubSz: 1.35, bubSp: 1.6, ib: .7, tex: .7,
            head: .09, pourHead: .09, headMin: .006, decay: .9, haze: .3, flat: true },
   lemonade: { beer: ['rgba(238,248,226,.30)', 'rgba(224,238,208,.22)', 'rgba(196,214,180,.20)'], under: true, see: .7,
@@ -166,31 +196,41 @@ const STYLES = {
            thin: '255,255,255', bub: '255,255,255', bubA: .7, bubbles: 1, bubSz: 1.3, bubSp: 1.7, ib: .7, tex: .6,
            head: .06, pourHead: .06, headMin: .005, decay: 1.3, haze: .25, flat: true }
 };
-let style = STYLES.lager;
-try { const sv = localStorage.getItem('pint.style'); if (STYLES[sv]) style = STYLES[sv]; } catch (e) {}
+let styleKey = 'lager';           // the drink that is in the glass
+try { const sv = localStorage.getItem('pint.style'); if (STYLES[sv]) styleKey = sv; } catch (e) {}
+let style = STYLES[styleKey];
+let pickKey = styleKey;           // the drink chosen in the picker (poured next)
 let settle = 0;                   // nitro surge: 1 just poured -> 0 settled
 let lgrid = null, lcols = 0, lrows = 0, laceTick = 0;      // lacing bookkeeping
 const LG = 6;
 
 // ---- geometry (CSS px, origin at screen centre, y down) ----
-let W = 0, H = 0, D = 0, hw = 0, hh = 0, R = 0, dpr = 1;
-let bgLayer = null, glassLayer = null;
+let W = 0, H = 0, D = 0, hw = 0, hh = 0, R = 0, dpr = 1, kpx = 1;
+let bgLayer = null, glassLayer = null, litLayer = null, surgePat = null;
 let foamPat = null, lace = null, lctx = null, laceT = 0, cloudLayer = null;
 
 // ---- liquid state ----
-// g = gravity direction in the phone's frame: [screen-x, screen-y(down), z(out of screen)]
-const g = [0, 1, 0], vel = [0, 0, 0], gt = [0, 1, 0];
-const K = 130, C = 10;            // spring: slightly underdamped so the beer sloshes
+// Gravity direction in the phone's frame: [screen-x, screen-y(down), z(out of screen)].
+const gt = [0, 1, 0];                       // where the sensor says "down" is
+const g = [0, 1, 0], vel = [0, 0, 0];       // the liquid you see: follows gt on a spring, and feels jolts
+const gD = [0, 1, 0], velD = [0, 0, 0];     // the same spring without jolts: decides what spills
+const gtPrev = [0, 1, 0], gv = [0, 0, 0];   // how fast the phone is turning
+const lin = [0, 0, 0], linRaw = [0, 0, 0];  // sideways shove from sliding or jolting the phone
 let nx = 0, ny = 1;               // in-plane "down" unit vector
 let V = 0;                        // fill fraction 0..1
 let foamFrac = 0;                 // foam head thickness as a fraction of H
 let d = 0;                        // liquid plane offset: liquid is where p.g >= d
-let uTop = 0, uFoam = 0, uFull = 0;
+let uTop = 0, uSurf = 0, uFoam = 0, uFull = 0;
 const FILL = 0.84;
 const DRINK_MAX = 0.11;            // fastest drinking speed, in glasses per second (a full pint takes about 8 s)
-let pouring = false, pourT = 0, started = false, emptyShown = true;
-let sensorSeen = false, motionDenied = false, hintDone = false;
-let fizz = 0, glugT = 0, drainRate = 0;
+let pouring = false, pourT = 0, pourEndT = -9, started = false, emptyShown = true, drunk = false;
+let sensorSeen = false, motionDenied = false, asked = false;
+let fizz = 0, glugT = 0, drainRate = 0, simTime = 0;
+let resting = false, restT = 0; const restRef = [0, 1, 0];
+let waitingSigh = false, emptyAt = 0, upT = 0;
+// standing ripples across the surface (2 and 3 half-waves); l is a slightly delayed copy for the foam
+const modes = [{ a: 0, v: 0, l: 0 }, { a: 0, v: 0, l: 0 }];
+let pvt = 0, pvn = 0, ripSpan = 390;
 
 // drag fallback (desktop / no sensor)
 let dragging = false, sx = 0, sy = 0, phi = 0, rho = 0, phi0 = 0, rho0 = 0;
@@ -203,14 +243,23 @@ function layout() {
   ang = ((ang % 360) + 360) % 360;
   if (!matchMedia('(pointer:coarse)').matches) ang = 0;
   const vw = innerWidth, vh = innerHeight, swap = (ang === 90 || ang === 270);
-  W = swap ? vh : vw; H = swap ? vw : vh;
-  stage.style.width = W + 'px'; stage.style.height = H + 'px';
+  const nW = swap ? vh : vw, nH = swap ? vw : vh, nDpr = Math.min(window.devicePixelRatio || 1, 2);
   stage.style.transform = `translate(-50%,-50%) rotate(${-ang}deg)`;
-  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (nW === W && nH === H && nDpr === dpr && bgLayer) return;   // only the rotation changed: keep everything
+  const oldLace = lace, oldGrid = lgrid, oc = lcols, orw = lrows;
+  W = nW; H = nH; dpr = nDpr;
+  stage.style.width = W + 'px'; stage.style.height = H + 'px';
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   hw = W / 2; hh = H / 2; R = Math.hypot(W, H);
-  D = Math.min(W, H) * 0.55;      // virtual depth of the glass
+  kpx = Math.max(.8, Math.min(1.6, W / 390));
+  D = Math.min(W, H) * 0.32;      // virtual depth of the glass
   buildLayers();
+  if (oldLace && oldGrid) {       // a real size change (e.g. Safari's bars): carry the lacing across
+    lctx.drawImage(oldLace, 0, 0, W, H);
+    for (let r = 0; r < lrows; r++) for (let c = 0; c < lcols; c++)
+      lgrid[r * lcols + c] = oldGrid[Math.min(orw - 1, r * orw / lrows | 0) * oc + Math.min(oc - 1, c * oc / lcols | 0)];
+  }
+  initSites();
 }
 
 function mk() {
@@ -239,7 +288,6 @@ function buildFoamTexture() {
   foamPat = ctx.createPattern(c, 'repeat');
   try { foamPat.setTransform(new DOMMatrix().scale(1 / dpr)); } catch (e) {}
 }
-
 function buildLayers() {
   let c, x, gr;
   buildFoamTexture();
@@ -248,12 +296,13 @@ function buildLayers() {
   lace.width = cv.width; lace.height = cv.height;
   lctx = lace.getContext('2d'); lctx.scale(dpr, dpr);
   lcols = Math.ceil(W / LG); lrows = Math.ceil(H / LG); lgrid = new Uint8Array(lcols * lrows);
+
   // empty-glass backdrop: dim bar with warm out-of-focus lights
   [c, x] = mk(); bgLayer = c;
   gr = x.createLinearGradient(0, 0, 0, H);
   gr.addColorStop(0, '#2a1b12'); gr.addColorStop(.55, '#170e09'); gr.addColorStop(1, '#0a0604');
   x.fillStyle = gr; x.fillRect(0, 0, W, H);
-  const r = rnd(7), cols = ['255,190,90', '255,140,60', '255,225,160', '210,120,60'];
+  const r = rnd(7), cols = ['255,190,90', '255,140,60', '255,225,160', '210,120,60'], lights = [];
   for (let i = 0; i < 18; i++) {
     const bx = r() * W, by = r() * H * 0.85, br = (0.06 + r() * 0.13) * Math.min(W, H);
     const col = cols[i % 4], a = 0.05 + r() * 0.11;
@@ -261,6 +310,19 @@ function buildLayers() {
     rg.addColorStop(0, `rgba(${col},${a})`); rg.addColorStop(.75, `rgba(${col},${a * .85})`);
     rg.addColorStop(1, `rgba(${col},0)`);
     x.fillStyle = rg; x.beginPath(); x.arc(bx, by, br, 0, 7); x.fill();
+    lights.push([bx, by, br]);
+  }
+
+  // The same bar as seen THROUGH a full glass: multiplied into the drink so it tints it without
+  // washing it out. Brighter, softer, and flipped left-to-right, as a round glass of liquid does.
+  [c, x] = mk(); litLayer = c;
+  x.fillStyle = '#e9dbc0'; x.fillRect(0, 0, W, H);
+  for (const [bx, by, br] of lights) {
+    const mx = W - bx, rr = br * 1.25;
+    const rg = x.createRadialGradient(mx, by, 0, mx, by, rr);
+    rg.addColorStop(0, 'rgba(255,255,250,.9)'); rg.addColorStop(.7, 'rgba(255,255,250,.7)');
+    rg.addColorStop(1, 'rgba(255,255,250,0)');
+    x.fillStyle = rg; x.beginPath(); x.arc(mx, by, rr, 0, 7); x.fill();
   }
 
   // murk for hazy beer: big soft light and dark blotches, drawn oversize so it can drift
@@ -276,12 +338,30 @@ function buildLayers() {
     x.fillStyle = rg; x.beginPath(); x.arc(bx, by, br, 0, 7); x.fill();
   }
 
-  // glass: curved-edge shading, reflections, thick base, condensation
+  // nitro surge: a soft, tileable cloud of tall pale streaks that scrolls down the glass
+  {
+    const T = 256, t = document.createElement('canvas'); t.width = t.height = Math.round(T * dpr);
+    const tx = t.getContext('2d'); tx.scale(dpr, dpr);
+    const r4 = rnd(31);
+    for (let i = 0; i < 34; i++) {
+      const bx = r4() * T, by = r4() * T, rx = 7 + r4() * 20, ry = 34 + r4() * 80, a = .10 + r4() * .16;
+      for (let ox = -T; ox <= T; ox += T) for (let oy = -T; oy <= T; oy += T) {
+        tx.save(); tx.translate(bx + ox, by + oy); tx.scale(1, ry / rx);
+        const rg = tx.createRadialGradient(0, 0, 0, 0, 0, rx);
+        rg.addColorStop(0, `rgba(236,204,160,${a})`); rg.addColorStop(1, 'rgba(236,204,160,0)');
+        tx.fillStyle = rg; tx.beginPath(); tx.arc(0, 0, rx, 0, 7); tx.fill(); tx.restore();
+      }
+    }
+    surgePat = ctx.createPattern(t, 'repeat');
+    try { surgePat.setTransform(new DOMMatrix().scale(1 / dpr)); } catch (e) {}
+  }
+
+  // glass: light edge shading (the drink darkens its own edges), reflections, thick base, condensation
   [c, x] = mk(); glassLayer = c;
   gr = x.createLinearGradient(0, 0, W, 0);
-  gr.addColorStop(0, 'rgba(0,0,0,.6)'); gr.addColorStop(.06, 'rgba(0,0,0,.24)');
+  gr.addColorStop(0, 'rgba(0,0,0,.45)'); gr.addColorStop(.04, 'rgba(0,0,0,.1)');
   gr.addColorStop(.22, 'rgba(0,0,0,0)'); gr.addColorStop(.78, 'rgba(0,0,0,0)');
-  gr.addColorStop(.94, 'rgba(0,0,0,.24)'); gr.addColorStop(1, 'rgba(0,0,0,.6)');
+  gr.addColorStop(.96, 'rgba(0,0,0,.1)'); gr.addColorStop(1, 'rgba(0,0,0,.45)');
   x.fillStyle = gr; x.fillRect(0, 0, W, H);
   const streak = (cx, w, a) => {
     const s = x.createLinearGradient(cx - w, 0, cx + w, 0);
@@ -344,53 +424,123 @@ function solve(gx, gy, gz, M) {
   }
   return (lo + hi) / 2;
 }
-
 // ---- bubbles ----
+// Real bubbles rise in streams from fixed points on the glass, start tiny, and grow and speed up
+// on the way. A few strays fill in between.
 const bubbles = [];
-for (let i = 0; i < 110; i++) bubbles.push({ x: 0, y: 0, r: 1, sp: 50, ph: 0, alive: false });
-function respawn(b) {
-  for (let k = 0; k < 4; k++) {
-    const x = (Math.random() - .5) * W, y = (Math.random() - .5) * H;
-    if (x * nx + y * ny > uFoam + 10) {
-      b.x = x; b.y = y; b.alive = true; b.r = .7 + Math.random() * 2.1;
-      b.sp = 30 + Math.random() * 80; b.ph = Math.random() * 6.28; return;
+for (let i = 0; i < 320; i++) bubbles.push({ x: 0, y: 0, r: 1, gr: 0, ph: 0, dv: 0, life: 0, alive: false });
+let sites = [], bubNext = 0;
+function initSites() {
+  const r = rnd(11); sites = [];
+  for (let i = 0; i < 16; i++) {
+    sites.push(i % 8 < 5
+      ? { x: (r() - .5) * W * .9, y: hh - 3 - r() * 4, t: r() * .4, iv: .22 + r() * .24 }          // on the base
+      : { x: (i % 2 ? 1 : -1) * (hw - 3 - r() * 3), y: hh * (.1 + r() * .85), t: r() * .4, iv: .26 + r() * .28 });  // low on the walls
+  }
+}
+function newBubble(x, y, r, grow) {
+  for (let i = 0; i < bubbles.length; i++) {
+    const b = bubbles[bubNext = (bubNext + 1) % bubbles.length];
+    if (!b.alive) {
+      b.x = x; b.y = y; b.r = r; b.gr = grow; b.ph = Math.random() * 6.28; b.dv = 0; b.life = 0; b.alive = true;
+      return b;
     }
   }
-  b.alive = false;
+  return null;
 }
 
 // ---- simulation step ----
+function softCap(v, cap) {        // leaves small values alone, levels off smoothly at "cap"
+  const half = cap / 2;
+  return v <= half ? v : half + half * Math.tanh((v - half) / half);
+}
 function step(dt, time) {
+  simTime += dt;
   if (!sensorSeen) {
     if (!dragging) { const e = Math.min(1, 5 * dt); phi -= phi * e; rho -= rho * e; }
     const p = phi * Math.PI / 180, q = rho * Math.PI / 180;
     gt[0] = Math.sin(q); gt[1] = Math.cos(q) * Math.cos(p); gt[2] = -Math.cos(q) * Math.sin(p);
   }
-  for (let k = 0; k < 3; k++) { vel[k] += (K * (gt[k] - g[k]) - C * vel[k]) * dt; g[k] += vel[k] * dt; }
-  const gx = g[0], gy = g[1], gz = g[2];
+
+  // Is the phone lying still on a table? Then nobody is drinking: don't let the glass drain itself.
+  const dev = Math.hypot(gt[0] - restRef[0], gt[1] - restRef[1], gt[2] - restRef[2]);
+  if (dev > .006) { restRef[0] = gt[0]; restRef[1] = gt[1]; restRef[2] = gt[2]; restT = 0; } else restT += dt;
+  const nowRest = sensorSeen && Math.abs(gt[2]) > .992 && restT > 1.5;   // within about 7 degrees of flat, and not moving
+  if (nowRest !== resting) {
+    resting = nowRest;
+    if (resting && started && V > 0 && panel.classList.contains('hide')) showHint('Pick me up to drink', 0, 'rest');
+    else hideHint('rest');
+  }
+
+  // Spring. Stiffer than before (a pint sloshes about three times a second), a little softer when the
+  // glass is nearly empty, and it leans on how fast the phone is turning so the surface doesn't trail.
+  const Kq = 430 * Math.tanh(Math.PI * Math.max(.08, V) * H / W), Cq = style.flat ? 12 : 16;
+  for (let k = 0; k < 3; k++) {
+    const raw = (gt[k] - gtPrev[k]) / dt; gtPrev[k] = gt[k];
+    gv[k] += (raw - gv[k]) * Math.min(1, dt / .05);
+    vel[k] += (Kq * (gt[k] + lin[k] - g[k]) + Cq * (.6 * gv[k] - vel[k])) * dt; g[k] += vel[k] * dt;
+    velD[k] += (Kq * (gt[k] - gD[k]) + Cq * (.6 * gv[k] - velD[k])) * dt; gD[k] += velD[k] * dt;
+  }
+  const gm = Math.hypot(g[0], g[1], g[2]) || 1;
+  const gx = g[0] / gm, gy = g[1] / gm, gz = g[2] / gm;
   const s = Math.hypot(gx, gy);
-  if (s > 1e-4) { nx = gx / s; ny = gy / s; }
+  if (s > 1e-4) {                 // near flat the in-plane direction is mostly sensor noise: ease into it
+    const w = Math.min(1, s / .12), ax = nx + (gx / s - nx) * w, ay = ny + (gy / s - ny) * w, l = Math.hypot(ax, ay);
+    if (l > 1e-4) { nx = ax / l; ny = ay / l; }
+  }
+  ripSpan = W / Math.max(Math.abs(ny), .3);
+
+  // ripples: their own little oscillators, kicked whenever the slosh changes pace
+  const vt = vel[0] * ny - vel[1] * nx, vn = vel[0] * nx + vel[1] * ny;
+  const dT = (vt - pvt) / dt, dN = (vn - pvn) / dt; pvt = vt; pvn = vn;
+  const cM = style.flat ? 5 : 9;
+  for (let i = 0; i < 2; i++) {
+    const m = modes[i], w = i ? 24 : 19;
+    m.v += (-w * w * m.a - cM * m.v + (i ? dT : dN) * 90) * dt; m.a += m.v * dt;
+    if (m.a > 11) { m.a = 11; m.v = Math.min(0, m.v); } else if (m.a < -11) { m.a = -11; m.v = Math.max(0, m.v); }
+    m.l += (m.a - m.l) * Math.min(1, dt / .06);
+  }
 
   if (pouring) {
-    pourT += dt; V = Math.min(1, V + 0.42 * dt);
-    const ph = style.pourHead || style.head;
-    if (foamFrac < ph) foamFrac = Math.min(ph, foamFrac + 0.07 * dt);
-    if (V >= FILL || pourT > 4) pouring = false;
+    pourT += dt;
+    if (pourT > .3) {             // once the stream has landed
+      const rate = .34 * Math.min(1, (pourT - .3) / .4) * Math.min(1, Math.max(.22, (FILL - V) / .08));
+      V = Math.min(1, V + rate * dt);
+      const ph = style.pourHead || style.head;
+      if (foamFrac < ph) foamFrac = Math.min(ph, foamFrac + 0.05 * dt);
+      modes[0].v += (Math.random() - .5) * 700 * dt; modes[1].v += (Math.random() - .5) * 700 * dt;
+      if (style.bubbles > 0 && Math.random() < 70 * dt) {      // the stream drags bubbles under
+        const j = (Math.random() - .5) * 26 * kpx, uu = uFoam + 4;
+        const b = newBubble(nx * uu + ny * j, ny * uu - nx * j, .8 + Math.random() * 1.4, 0);
+        if (b) b.dv = 260 + Math.random() * 300;
+      }
+    }
+    if (V >= FILL || pourT > 6) { pouring = false; pourEndT = simTime; onPourEnd(); }
   }
 
   const M = Math.abs(gx) * hw + Math.abs(gy) * hh + Math.abs(gz) * D / 2;
   d = V > 0 ? solve(gx, gy, gz, M) : M;
 
   // The top edge of the phone is the open rim. Anything above it spills (gets drunk).
-  const rim = -gy * hh + Math.abs(gx) * hw + Math.abs(gz) * D / 2;
-  const over = rim - d;
-  drainRate = 0;
-  if (V > 0 && over > 0) {
-    drainRate = Math.min(DRINK_MAX, 0.5 * over / H + 0.008);
-    V -= drainRate * dt;
-    if (V < 0.003) V = 0;
+  // Judged on the jolt-free copy of the liquid, so bumping the phone can't "drink" any.
+  const dm = Math.hypot(gD[0], gD[1], gD[2]) || 1, dx = gD[0] / dm, dy = gD[1] / dm, dz = gD[2] / dm;
+  const MD = Math.abs(dx) * hw + Math.abs(dy) * hh + Math.abs(dz) * D / 2;
+  const over = -dy * hh + Math.abs(dx) * hw + Math.abs(dz) * D / 2 - (V > 0 ? solve(dx, dy, dz, MD) : MD);
+  const target = (V > 0 && over > 0 && !resting) ? Math.min(DRINK_MAX, 0.5 * over / H + 0.008) : 0;
+  const was = drainRate;
+  drainRate += (target - drainRate) * Math.min(1, dt / .15);       // the flow builds and tails off
+  if (target === 0 && drainRate < .003) {
+    if (was >= .003 && V > 0) { modes[0].v += 60; modes[1].v -= 40; }   // the beer rocks back as you stop
+    drainRate = 0;
   }
-  if (started && !pouring && V === 0 && !emptyShown) { emptyShown = true; setTimeout(sigh, 300); setTimeout(showEmpty, 1400); }
+  if (V > 0 && drainRate > 0) { V -= drainRate * dt; if (V < 0.0006) V = 0; }
+
+  // empty: wait until the phone comes back down from the lips before the "aah"
+  if (started && !pouring && V === 0 && !emptyShown) { emptyShown = true; waitingSigh = true; emptyAt = simTime; upT = 0; }
+  if (waitingSigh) {
+    upT = gt[1] > .5 ? upT + dt : 0;
+    if (upT > .25 || simTime - emptyAt > 3) { waitingSigh = false; sigh(); setTimeout(showEmpty, 900); }
+  }
 
   foamFrac -= (foamFrac - style.headMin) * style.decay * dt;
   if (style.nitro && settle > 0) {           // the head builds as the surge settles
@@ -399,40 +549,81 @@ function step(dt, time) {
   }
   fizz *= Math.max(0, 1 - 1.2 * dt);
 
-  // where the liquid shows on screen, measured along the in-plane "down" direction
+  // Where the liquid shows on screen, measured along the in-plane "down" direction.
+  // Looking down into a tipped glass you see the top of the head as a band; that band and the head's
+  // thickness are capped so the beer itself stays in view all the way through a drink.
   const inv = 1 / Math.max(s, 1e-4), h = Math.abs(gz) * D / 2, F = foamFrac * H;
   const cl = v => Math.max(-R, Math.min(R, v));
   uTop = cl((d - h) * inv);
-  uFoam = cl((d - h + F + (gz < 0 && !style.flat ? 2 * h : 0)) * inv);  // looking down into the glass you see more head
+  uSurf = uTop + ((gz < 0 && !style.flat) ? softCap(2 * h * inv, .15 * H) : 0);
+  uFoam = cl(uSurf + softCap(F, .2 * H));
   uFull = cl((d + h) * inv);
 
-  const active = Math.round(bubbles.length * style.bubbles);
+  // bubbles
+  const sp = (style.bubSp || 1) * (1 + fizz * 2.5);
+  if (V > 0.02 && style.bubbles > 0) {
+    const nS = Math.round(sites.length * style.bubbles);
+    for (let i = 0; i < nS; i++) {
+      const st = sites[i]; st.t -= dt * (1 + fizz * 3) * Math.min(1, s * 1.6);
+      if (st.t <= 0) {
+        st.t = st.iv * (.7 + Math.random() * .6);
+        if (st.x * nx + st.y * ny > uFoam + 12) newBubble(st.x + (Math.random() - .5) * 2, st.y, .5, .3 + Math.random() * .25);
+      }
+    }
+    if (Math.random() < (7 * style.bubbles + fizz * 60) * dt * Math.min(1, s * 1.6)) {
+      const x = (Math.random() - .5) * W, y = (Math.random() - .5) * H;
+      if (x * nx + y * ny > uFoam + 10) newBubble(x, y, .6 + Math.random() * 1.2, .2);
+    }
+  }
   for (let i = 0; i < bubbles.length; i++) {
-    const b = bubbles[i];
-    if (i >= active) { b.alive = false; continue; }
-    if (!b.alive) { if (V > 0.02 && Math.random() < 0.06 + fizz * .3) respawn(b); continue; }
-    const v = b.sp * (style.bubSp || 1) * (1 + fizz * 2.5) * s * dt, wob = Math.sin(time * 3 + b.ph) * 7 * dt;
-    b.x += -nx * v - ny * wob; b.y += -ny * v + nx * wob;
-    if (b.x * nx + b.y * ny < uFoam + 3 || Math.abs(b.x) > hw || Math.abs(b.y) > hh) respawn(b);
+    const b = bubbles[i]; if (!b.alive) continue;
+    b.life += dt * (s < .15 ? 6 : 1); b.r = Math.min(2.9, b.r + b.gr * dt);
+    let v = 80 * b.r * sp * s;                      // bigger bubbles rise faster
+    if (b.dv > 0) { v -= b.dv; b.dv = Math.max(0, b.dv - 900 * dt); }
+    const wob = Math.sin(time * 3 + b.ph) * 7;
+    b.x += (-nx * v - ny * wob) * dt; b.y += (-ny * v + nx * wob) * dt;
+    if (b.x < -hw + 1.5) b.x = -hw + 1.5; else if (b.x > hw - 1.5) b.x = hw - 1.5;   // slide up the walls
+    if (b.y > hh - 1.5) b.y = hh - 1.5;
+    if (b.y < -hh + 1 || b.life > 14 || V <= 0 || b.x * nx + b.y * ny < uFoam + 3) b.alive = false;
   }
 
-  // sound
-  if (drainRate > 0.02) { glugT -= dt; if (glugT <= 0) { glug(); glugT = 0.42 + Math.random() * 0.3; } }
-  else glugT = 0.05;
-  setPourSound(pouring);
+  // sound: glugs come faster the faster you drink
+  if (drainRate > 0.02) {
+    glugT -= dt;
+    if (glugT <= 0) { glug(); glugT = Math.max(.35, Math.min(1.1, .045 / drainRate)) * (.85 + Math.random() * .3); }
+  } else glugT = 0.05;
+  setPourSound(pouring && pourT > .25);
+
+  // hints that depend on what the drinker is doing
+  if (drainRate > .02) { if (hintKey === 'tip') hideHint('tip'); sipSeen = true; }
+  else if (sipSeen && !extrasQueued && drainRate === 0 && V > 0.05) queueExtras();
+  if (!sipSeen && !tipRepeated && !pouring && V > 0 && simTime - pourEndT > 20 && !hintKey && !resting
+      && panel.classList.contains('hide')) { tipRepeated = true; showHint(tipText(), 9000, 'tip'); }
 }
 
 // ---- drawing ----
-// Edge profile: slosh waves that die away when the glass is still, plus a fixed,
-// slightly uneven lumpiness so the head never looks like a ruled line.
-function edgeY(x, amp, lumpAmp, time) {
-  return amp * (Math.sin(x * 0.018 + time * 3.1) + .5 * Math.sin(x * 0.041 - time * 4.3))
+// Edge profile: standing ripples that ring down after the glass moves, plus a fixed, slightly uneven
+// lumpiness so the head never looks like a ruled line.
+function edgeY(x, amp, lumpAmp, lag) {
+  const p = Math.PI * (x / ripSpan + .5);
+  const rp = lag ? modes[0].l * Math.cos(2 * p) + modes[1].l * Math.cos(3 * p)
+                 : modes[0].a * Math.cos(2 * p) + modes[1].a * Math.cos(3 * p);
+  return amp * kpx * rp
        + lumpAmp * (1.5 * Math.sin(x * 0.031 + .7) + Math.sin(x * 0.073 + 2.1) + .6 * Math.sin(x * 0.157 + 4));
 }
-function edgePath(u, amp, lumpAmp, time) {
-  ctx.beginPath(); ctx.moveTo(-R, R + 20);
-  for (let x = -R; x <= R; x += 6) ctx.lineTo(x, u + edgeY(x, amp, lumpAmp, time));
-  ctx.lineTo(R, R + 20); ctx.closePath();
+// Closed region below the edge at "u". men > 0 curls the liquid up the glass walls (meniscus).
+function edgePath(u, amp, lumpAmp, lag, bottom, men) {
+  const b = bottom == null ? R + 20 : bottom, mk9 = 9 * kpx;
+  ctx.beginPath(); ctx.moveTo(-R, b);
+  for (let x = -R; x <= R; x += 6) {
+    let y = u + edgeY(x, amp, lumpAmp, lag);
+    if (men) {
+      const px = hw + x * ny + u * nx;
+      if (px > -30 && px < W + 30) y -= men * (Math.exp(-Math.max(0, px) / mk9) + Math.exp(-Math.max(0, W - px) / mk9));
+    }
+    ctx.lineTo(x, y);
+  }
+  ctx.lineTo(R, b); ctx.closePath();
 }
 // Bubbles that crowd the underside of the head, so foam meets beer as a ragged cluster.
 const IB = [];
@@ -468,26 +659,45 @@ function laceDeposit(dt) {
   let da = ang - prevAng; if (da > Math.PI) da -= 2 * Math.PI; if (da < -Math.PI) da += 2 * Math.PI;
   const speed = (Math.abs(uTop - prevU) + Math.abs(da) * hw) / Math.max(dt, .004);
   prevU = uTop; prevAng = ang;
-  const stick = Math.max(.07, 1 / (1 + (speed / 45) ** 2));
+  const stick = Math.max(.07, 1 / (1 + (speed / 45) ** 2)) * (drainRate > .01 ? .4 : 1);
   if (!L || !lctx || V <= 0 || pouring || Math.abs(uTop) >= R - 1) return;
   const tx = ny, ty = -nx;                               // direction along the surface line
   const span = Math.min(R, (W + 40) / Math.max(Math.abs(tx), .3));
-  for (let i = 0; i < 4; i++) {
+  let tries = 4 * dt * 60; tries = (tries | 0) + (Math.random() < tries % 1 ? 1 : 0);   // same amount at any frame rate
+  for (let i = 0; i < tries; i++) {
     if (Math.random() > stick) continue;
     const xr = (Math.random() - .5) * span;
-    const u = uTop + 1.5 - Math.random() * 5 * L;        // on the line, reaching just above it
+    // on the line, reaching just above it, and wandering a little so a ring is never ruler-straight
+    const u = uTop + 1.5 - Math.random() * 7 * L + 8 * L * Math.sin(xr * .012 + uTop * .035) * Math.sin(xr * .0047 + 1.1);
     const px = hw + xr * tx + u * nx, py = hh + xr * ty + u * ny;
     if (px < 0 || px >= W || py < 0 || py >= H) continue;
     // each patch of glass only holds so much foam: more at the sides, patchy in between
     const ci = (py / LG | 0) * lcols + (px / LG | 0);
     const side = 1 - Math.min(1, Math.min(px, W - px) / (W * .22));
     const nz = .5 + .5 * Math.sin(px * .021 + 1.3) * Math.sin(px * .057 + py * .013 + 4.1);
-    if (lgrid[ci] >= Math.round(L * (1 + 2.2 * side + 1.8 * nz))) continue;
+    const cap = Math.round(L * (.4 + 2.4 * side + 2.6 * nz));
+    if (lgrid[ci] >= cap) continue;
     lgrid[ci]++;
-    const hl = 3 + Math.random() * 5;                    // thin film along the line
-    lctx.strokeStyle = `rgba(${style.fr},${.13 * L})`; lctx.lineWidth = 2 + 3.5 * L * Math.random(); lctx.lineCap = 'round';
-    lctx.beginPath(); lctx.moveTo(px - tx * hl, py - ty * hl); lctx.lineTo(px + tx * hl, py + ty * hl); lctx.stroke();
+    // a thin web of film joining the clumps, at loose angles so it never reads as a drawn line
+    const hl = 4 + Math.random() * 7, wa = (Math.random() - .5) * 1.5, ca = Math.cos(wa), sa = Math.sin(wa);
+    const wx = tx * ca + nx * sa, wy = ty * ca + ny * sa;
+    lctx.strokeStyle = `rgba(${style.fr},${(.08 + Math.random() * .08) * L})`;
+    lctx.lineWidth = 1.5 + 3.5 * L * Math.random(); lctx.lineCap = 'round';
+    lctx.beginPath(); lctx.moveTo(px - wx * hl, py - wy * hl); lctx.lineTo(px + wx * hl, py + wy * hl); lctx.stroke();
     laceBlob(px, py, 1.6 + Math.random() * 2.8, (.28 + Math.random() * .4) * Math.min(1, L + .15));
+    if (Math.random() < .3) {                            // open cells, so it reads as a net and not a smear
+      lctx.globalCompositeOperation = 'destination-out'; lctx.globalAlpha = .85;
+      lctx.beginPath(); lctx.arc(px + (Math.random() - .5) * 12, py + (Math.random() - .5) * 6, 1 + Math.random() * 2, 0, 7); lctx.fill();
+      lctx.globalCompositeOperation = 'source-over'; lctx.globalAlpha = 1;
+    }
+    if (cap >= 3 && lgrid[ci] >= cap && Math.random() < .14) {   // a curtain of foam hanging below a dense clump
+      const len = 10 + Math.random() * 25, wd = 2.5 + Math.random() * 3;
+      const cg = lctx.createLinearGradient(px, py, px + nx * len, py + ny * len);
+      cg.addColorStop(0, `rgba(${style.fr},.2)`); cg.addColorStop(1, `rgba(${style.fr},0)`);
+      lctx.fillStyle = cg; lctx.beginPath();
+      lctx.moveTo(px - tx * wd, py - ty * wd); lctx.lineTo(px + tx * wd, py + ty * wd);
+      lctx.lineTo(px + nx * len, py + ny * len); lctx.closePath(); lctx.fill();
+    }
     if (Math.random() < .012 * L) {                      // the odd slow drip
       const len = 12 + Math.random() * 40;
       const gr = lctx.createLinearGradient(px, py, px + nx * len, py + ny * len);
@@ -498,65 +708,132 @@ function laceDeposit(dt) {
   }
 }
 function laceWash() {                  // fresh beer rinses the glass clean below its surface
-  if (!lctx || Math.abs(uTop) >= R - 1) return;
+  if (!lctx || V <= 0 || Math.abs(uTop) >= R - 1) return;
   lctx.save(); lctx.translate(hw, hh); lctx.rotate(Math.atan2(ny, nx) - Math.PI / 2);
   lctx.clearRect(-R, uTop + 5, 2 * R, 2 * R); lctx.restore();
   for (let r = 0; r < lrows; r++) for (let c = 0; c < lcols; c++)
     if (((c + .5) * LG - hw) * nx + ((r + .5) * LG - hh) * ny > uTop + 5) lgrid[r * lcols + c] = 0;
+}
+function clearLace() { if (lctx) { lctx.clearRect(0, 0, W, H); lgrid.fill(0); } }
+
+// The pour: a stream that drops in from the rim, narrows as it falls, follows gravity, and whose tail
+// falls away when the tap closes. Drawn in the rotated frame (y = "down").
+function drawStream(time) {
+  const since = simTime - pourEndT;
+  if (!pouring && since > .7) return;
+  const ext = Math.abs(nx) * hw + Math.abs(ny) * hh;
+  const y0 = -ext - 20, y1 = Math.min(ext, uTop + 6);
+  const lead = pouring ? Math.min(y1, y0 + 5200 * pourT * pourT) : y1;
+  const tail = pouring ? y0 : y0 + 5200 * since * since;
+  if (tail >= lead - 2) return;
+  const wAt = y => (13 - 6 * Math.min(1, Math.max(0, (y - y0) / Math.max(1, y1 - y0)))) * kpx;
+  const wob = y => Math.sin(y * .045 + time * 22) * 1.5 * kpx;
+  ctx.beginPath();
+  for (let y = tail; y < lead; y += 14) ctx.lineTo(wob(y) - wAt(y), y);
+  ctx.lineTo(wob(lead) - wAt(lead), lead);
+  for (let y = lead; y > tail; y -= 14) ctx.lineTo(wob(y) + wAt(y), y);
+  ctx.lineTo(wob(tail) + wAt(tail), tail); ctx.closePath();
+  const core = style.stream || style.beer[0], rim = style.streamEdge || (style.stream ? style.stream : style.beer[2]);
+  const gr = ctx.createLinearGradient(-13 * kpx, 0, 13 * kpx, 0);
+  gr.addColorStop(0, rim); gr.addColorStop(.28, core); gr.addColorStop(.72, core); gr.addColorStop(1, rim);
+  ctx.fillStyle = gr; ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 2.2 * kpx; ctx.lineCap = 'round';
+  ctx.beginPath();
+  for (let y = tail + 4; y < lead - 4; y += 14) ctx.lineTo(wob(y) - wAt(y) * .35, y);
+  ctx.stroke();
 }
 
 function draw(time) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.drawImage(bgLayer, 0, 0, W, H);
   ctx.drawImage(lace, 0, 0, W, H);
+  const k = kpx, rot = Math.atan2(ny, nx) - Math.PI / 2;
 
-  if (pouring) {
-    const wv = Math.sin(time * 18) * 2;
-    ctx.globalAlpha = .92; ctx.fillStyle = style.stream || style.beer[1]; ctx.fillRect(W / 2 - 11 + wv, 0, 22, H);
-    ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(W / 2 - 7 + wv, 0, 4, H);
-    ctx.globalAlpha = 1;
+  if (pouring || simTime - pourEndT < .7) {
+    ctx.save(); ctx.translate(hw, hh); ctx.rotate(rot); drawStream(time); ctx.restore();
   }
 
   if (V > 0) {
-    const k = Math.max(.8, Math.min(1.6, W / 390));
-    const sl = Math.min(12, 5 * Math.hypot(vel[0], vel[1])) * k;   // slosh; zero when still
+    const men = 7 * k;
     ctx.save();
     ctx.translate(hw, hh);
     ctx.save();
-    ctx.rotate(Math.atan2(ny, nx) - Math.PI / 2);
-    const fb = Math.max(uFoam, uTop + 1);
+    ctx.rotate(rot);
+    const fb = Math.max(uFoam, uTop + 1), headEnd = fb + 34 * k;
     let gr;
     // --- head ---
     // faint uneven fringe so the top isn't a hard vector edge
     ctx.globalAlpha = .22; ctx.fillStyle = style.foam[0];
-    edgePath(uTop - .9 * k, sl, .9 * k, time); ctx.fill(); ctx.globalAlpha = 1;
+    edgePath(uTop - .9 * k, .5, .9 * k, true, headEnd, men); ctx.fill(); ctx.globalAlpha = 1;
     gr = ctx.createLinearGradient(0, uTop, 0, fb);
     gr.addColorStop(0, style.foam[0]); gr.addColorStop(1, style.foam[1]);
-    ctx.fillStyle = gr; edgePath(uTop, sl, .55 * k, time); ctx.fill();
+    ctx.fillStyle = gr; edgePath(uTop, .5, .55 * k, true, headEnd, men); ctx.fill();
     // micro-bubble texture, anchored to the surface so it rides with the beer
     if (foamPat) {
-      ctx.save(); ctx.translate(0, uTop); ctx.fillStyle = foamPat; ctx.globalAlpha = style.tex;
-      edgePath(0, sl, .55 * k, time); ctx.fill(); ctx.restore();
+      ctx.save(); ctx.translate(0, uTop); ctx.fillStyle = foamPat; ctx.globalAlpha = style.tex; ctx.fill(); ctx.restore();
+    }
+    // Tipped back, you look down onto the top of the head: shade it as a surface receding from you,
+    // with a lit lip where it turns over into the side of the head.
+    const surf = uSurf - uTop;
+    if (surf > 3) {
+      gr = ctx.createLinearGradient(0, uTop, 0, uSurf);
+      gr.addColorStop(0, 'rgba(84,56,20,.24)'); gr.addColorStop(1, 'rgba(84,56,20,0)');
+      ctx.fillStyle = gr; ctx.fill();
+      gr = ctx.createLinearGradient(0, uSurf - 1, 0, uSurf + 12 * k);
+      gr.addColorStop(0, 'rgba(60,40,10,0)'); gr.addColorStop(.1, 'rgba(60,40,10,.17)'); gr.addColorStop(1, 'rgba(60,40,10,0)');
+      ctx.fillStyle = gr; ctx.fill();
+      const bow = Math.min(22 * k, surf * .2), half = ripSpan / 2, vis = Math.min(1, surf / 40);
+      ctx.strokeStyle = `rgba(255,255,255,${.28 * vis})`; ctx.lineWidth = 1.6 * k; ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (let x = -half; x <= half; x += 8) ctx.lineTo(x, uSurf - bow * (x / half) * (x / half) + edgeY(x, .5, 0, true));
+      ctx.stroke();
     }
     // beer colour bleeding up into the wetter, lower part of the head
-    const band = Math.min(fb - uTop, 46 * k);
-    gr = ctx.createLinearGradient(0, fb - band, 0, fb);
-    gr.addColorStop(0, `rgba(${style.br},0)`); gr.addColorStop(1, `rgba(${style.br},.24)`);
-    ctx.fillStyle = gr; ctx.fill();
-    // --- beer ---
+    const band = Math.min(fb - uSurf, 46 * k);
+    if (band > 1) {
+      gr = ctx.createLinearGradient(0, fb - band, 0, fb);
+      gr.addColorStop(0, `rgba(${style.br},0)`); gr.addColorStop(1, `rgba(${style.br},.24)`);
+      ctx.fillStyle = gr; ctx.fill();
+    }
+    if (pouring && pourT > .35) {      // foam piling up where the stream lands
+      ctx.fillStyle = style.foam[0];
+      ctx.beginPath(); ctx.ellipse(Math.sin(time * 22) * 1.5 * k, uTop + 1, 24 * k, 7 * k, 0, 0, 7); ctx.fill();
+    }
+
+    // --- the drink ---
+    const beerPath = () => edgePath(uFoam, 1, .8 * k, false, null, men);
     gr = ctx.createLinearGradient(0, uFoam, 0, uFoam + H * 0.9);
     gr.addColorStop(0, style.beer[0]); gr.addColorStop(.45, style.beer[1]); gr.addColorStop(1, style.beer[2]);
-    edgePath(uFoam, sl * .6, .8 * k, time);
+    beerPath();
     if (style.under) {                 // colourless drink: the bar shows straight through, then a faint tint
       ctx.save(); ctx.clip(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.drawImage(bgLayer, 0, 0, W, H); ctx.restore();
     }
     ctx.fillStyle = gr; ctx.fill();
-    if (style.see) {                   // see-through beer: the bar lights glow through it
+    if (style.lit || !style.under) {   // light through the drink, and its own colour deepening at the glass edges
+      ctx.save(); ctx.clip(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (style.lit) {
+        ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = style.lit;
+        ctx.drawImage(litLayer, 0, 0, W, H); ctx.globalAlpha = 1;
+        if (style.lit < 1) {           // opaque beers: a soft glow from within instead of see-through lights
+          ctx.globalCompositeOperation = 'source-over';
+          const rg = ctx.createRadialGradient(W * .5, H * .45, 0, W * .5, H * .45, W * .6);
+          rg.addColorStop(0, `rgba(${style.thin},.18)`); rg.addColorStop(1, `rgba(${style.thin},0)`);
+          ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+        }
+      }
+      if (!style.under) {
+        ctx.globalCompositeOperation = 'multiply';
+        const eg = ctx.createLinearGradient(0, 0, W, 0);
+        eg.addColorStop(0, style.beer[2]); eg.addColorStop(.2, '#fff'); eg.addColorStop(.8, '#fff'); eg.addColorStop(1, style.beer[2]);
+        ctx.fillStyle = eg; ctx.fillRect(0, 0, W, H);
+      }
+      ctx.restore();
+    }
+    if (style.see) {                   // dark or colourless drinks: the bar lights glow through
       ctx.save(); ctx.clip(); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.globalCompositeOperation = 'lighter';
       ctx.globalAlpha = Math.min(1, style.see); ctx.drawImage(bgLayer, 0, 0, W, H);
-      if (style.see > 1) { ctx.globalAlpha = style.see - 1; ctx.drawImage(bgLayer, 0, 0, W, H); }
       ctx.restore();
     }
     if (style.cloud) {                 // hazy: slow-drifting murk
@@ -571,17 +848,21 @@ function draw(time) {
       gr.addColorStop(0, `rgba(150,104,68,${.93 * a})`); gr.addColorStop(p1, `rgba(128,84,52,${.9 * a})`);
       gr.addColorStop(p2, 'rgba(110,70,42,0)');
       ctx.fillStyle = gr; ctx.fill();
-      ctx.lineWidth = 15 * k; ctx.lineCap = 'round';
-      for (let i = 0; i < 7; i++) {
-        const f = (i / 7 + time * .22) % 1, y = uFoam + 10 * k + f * p1 * dep;
-        ctx.strokeStyle = `rgba(232,198,152,${.11 * a * Math.sin(Math.PI * f)})`;
-        ctx.beginPath();
-        for (let x = -R; x <= R; x += 14) ctx.lineTo(x, y + 6 * k * Math.sin(x * .02 + i * 1.7 + time * 1.5));
-        ctx.stroke();
+      if (surgePat) {                    // two layers of soft streaks falling at different speeds
+        ctx.save(); ctx.clip(); ctx.beginPath(); ctx.rect(-R, uFoam, 2 * R, p2 * dep); ctx.clip();
+        for (let i = 0; i < 2; i++) {
+          const ox = i * 97, oy = (time * (i ? 105 : 58)) % 256;
+          ctx.save(); ctx.translate(ox, oy); ctx.globalAlpha = (i ? .55 : .8) * a; ctx.fillStyle = surgePat;
+          ctx.fillRect(-R - ox, uFoam - oy - 2, 2 * R, p2 * dep + 4); ctx.restore();
+        }
+        // the streaks thin out into the dark, settled beer below
+        const fg = ctx.createLinearGradient(0, uFoam + p1 * dep * .72, 0, uFoam + p2 * dep);
+        fg.addColorStop(0, 'rgba(16,8,5,0)'); fg.addColorStop(1, 'rgba(16,8,5,1)');
+        ctx.fillStyle = fg; ctx.fillRect(-R, uFoam + p1 * dep * .72, 2 * R, (p2 - p1 * .72) * dep + 2);
+        ctx.restore();
       }
-      edgePath(uFoam, sl * .6, .8 * k, time);
+      beerPath();
     }
-    gr = ctx.createLinearGradient(0, uFoam, 0, uFoam + H * 0.9);   // (restored for the passes below)
     // hazy band of fine bubbles just under the head
     gr = ctx.createLinearGradient(0, uFoam, 0, uFoam + 22 * k);
     gr.addColorStop(0, `rgba(${style.fr},${style.haze})`); gr.addColorStop(1, `rgba(${style.fr},0)`);
@@ -593,21 +874,30 @@ function draw(time) {
       ctx.fillStyle = gr; ctx.fill();
     }
     // ragged underside of the head
+    const ibm = x => {                 // these bubbles follow the meniscus too
+      const px = hw + x * ny + uFoam * nx;
+      return (px > -30 && px < W + 30) ? men * (Math.exp(-Math.max(0, px) / (9 * k)) + Math.exp(-Math.max(0, W - px) / (9 * k))) : 0;
+    };
     ctx.beginPath();
     for (const b of IB) {
       const x = b.t * R, rr = (1.2 + 4.2 * b.r) * k * style.ib;
-      const y = uFoam + edgeY(x, sl * .6, .8 * k, time) + b.o * b.o * 9 * k * style.ib * Math.sign(b.o) + Math.sin(time * 1.3 + b.ph) * .6;
+      const y = uFoam + edgeY(x, 1, .8 * k, false) - ibm(x) + b.o * b.o * 9 * k * style.ib * Math.sign(b.o) + Math.sin(time * 1.3 + b.ph) * .6;
+      b.cx = x; b.cy = y; b.cr = rr;
       ctx.moveTo(x + rr, y); ctx.arc(x, y, rr, 0, 6.3);
     }
     ctx.fillStyle = `rgba(${style.fr},.93)`; ctx.fill();
     ctx.strokeStyle = 'rgba(105,74,28,.15)'; ctx.lineWidth = .7; ctx.stroke();
     ctx.beginPath();
-    for (const b of IB) {
-      const x = b.t * R, rr = (1.2 + 4.2 * b.r) * k * style.ib;
-      const y = uFoam + edgeY(x, sl * .6, .8 * k, time) + b.o * b.o * 9 * k * style.ib * Math.sign(b.o) + Math.sin(time * 1.3 + b.ph) * .6;
-      ctx.moveTo(x, y); ctx.arc(x - rr * .28, y - rr * .3, rr * .38, 0, 6.3);
-    }
+    for (const b of IB) { ctx.moveTo(b.cx, b.cy); ctx.arc(b.cx - b.cr * .28, b.cy - b.cr * .3, b.cr * .38, 0, 6.3); }
     ctx.fillStyle = 'rgba(255,255,255,.38)'; ctx.fill();
+    if (style.flat) {                  // no head: a bright contact line where the surface meets the glass
+      ctx.lineWidth = 1.5 * k; ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.beginPath();
+      for (let x = -R; x <= R; x += 6) ctx.lineTo(x, uTop + edgeY(x, .5, .55 * k, true) - ibm(x));
+      ctx.stroke();
+      ctx.lineWidth = 3 * k; ctx.strokeStyle = 'rgba(0,0,0,.16)'; ctx.beginPath();
+      for (let x = -R; x <= R; x += 6) ctx.lineTo(x, uFoam + 3 * k + edgeY(x, 1, .8 * k, false) - ibm(x));
+      ctx.stroke();
+    }
     ctx.restore();
     // bubbles
     ctx.fillStyle = `rgba(${style.bub},${style.bubA})`;
@@ -627,30 +917,40 @@ function frame(ms) {
   step(dt / 2, time); step(dt / 2, time);
   laceT += dt;
   if (pouring) laceWash(); laceDeposit(dt);
-  if (laceT > 0.6 && style.lace < .8) {   // light lacing slowly slides away; hoppy lace stays put
+  if (laceT > 0.6 && !(style.lace >= .8)) {   // light lacing slowly slides away; hoppy lace stays put
     laceT = 0; lctx.globalCompositeOperation = 'destination-out';
     lctx.fillStyle = 'rgba(0,0,0,.035)'; lctx.fillRect(0, 0, W, H);
     lctx.globalCompositeOperation = 'source-over';
     if (++laceTick % 10 === 0) for (let i = 0; i < lgrid.length; i++) if (lgrid[i]) lgrid[i]--;
   }
   draw(time);
+  updateControls();
   requestAnimationFrame(frame);
 }
 
 // ---- sound (synthesised, so the app stays a single file) ----
-let AC = null, noiseGain = null, noiseBuf = null, pourOn = false;
+let AC = null, master = null, noiseGain = null, noiseBuf = null, pourOn = false;
+const SOUND_MODES = ['on', 'noburp', 'off'], SOUND_LABEL = { on: 'Sound on', noburp: 'No burps', off: 'Sound off' };
+let soundMode = 'on';
+try { const sm = localStorage.getItem('pint.sound'); if (SOUND_LABEL[sm]) soundMode = sm; } catch (e) {}
 function initAudio() {
-  if (AC) { if (AC.state === 'suspended') AC.resume(); return; }
+  if (AC) { wakeAudio(); return; }
   try {
+    // Ask iOS to treat this as media playback, so the ring/silent switch doesn't mute it.
+    if (navigator.audioSession) { try { navigator.audioSession.type = 'playback'; } catch (e) {} }
     AC = new (window.AudioContext || window.webkitAudioContext)();
+    master = AC.createGain(); master.gain.value = soundMode === 'off' ? 0 : 1; master.connect(AC.destination);
     const buf = AC.createBuffer(1, AC.sampleRate, AC.sampleRate), ch = buf.getChannelData(0);
     for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
     noiseBuf = buf; loadClips();
     const src = AC.createBufferSource(); src.buffer = buf; src.loop = true;
     const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = .6;
     noiseGain = AC.createGain(); noiseGain.gain.value = 0;
-    src.connect(bp); bp.connect(noiseGain); noiseGain.connect(AC.destination); src.start();
+    src.connect(bp); bp.connect(noiseGain); noiseGain.connect(master); src.start();
   } catch (e) { AC = null; }
+}
+function wakeAudio() {            // iOS suspends or interrupts audio when the app goes to the background
+  if (AC && AC.state !== 'running') { try { const p = AC.resume(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
 }
 function setPourSound(on) {
   if (!AC || on === pourOn) return; pourOn = on;
@@ -663,7 +963,7 @@ function glug() {
   o.type = 'sine'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 2.3, t + 0.13);
   gn.gain.setValueAtTime(0.0001, t); gn.gain.exponentialRampToValueAtTime(0.28, t + 0.025);
   gn.gain.exponentialRampToValueAtTime(0.0001, t + 0.17);
-  o.connect(gn); gn.connect(AC.destination); o.start(t); o.stop(t + 0.2);
+  o.connect(gn); gn.connect(master); o.start(t); o.stop(t + 0.2);
 }
 
 // Recorded end-of-glass sounds, embedded as plain 16-bit 44.1 kHz mono samples (no lossy compression).
@@ -689,14 +989,14 @@ function loadClips() {
   });
 }
 function sigh() {                      // an "aah" or a burp, picked at random, never the same clip twice running
-  if (!AC) return;
+  if (!AC || soundMode === 'off') return;
   const ready = CLIPS.filter(c => c.buf);
   if (!ready.length) return ahh();     // nothing decoded: use the synthesised one
-  const kind = Math.random() < .5 ? 'aah' : 'burp';
+  const kind = (soundMode === 'noburp' || Math.random() < .5) ? 'aah' : 'burp';
   let pool = ready.filter(c => c.kind === kind); if (!pool.length) pool = ready;
   if (pool.length > 1) pool = pool.filter(c => c !== lastClip);
   const c = lastClip = pool[Math.random() * pool.length | 0];
-  const src = AC.createBufferSource(); src.buffer = c.buf; src.connect(AC.destination); src.start(AC.currentTime + 0.03);
+  const src = AC.createBufferSource(); src.buffer = c.buf; src.connect(master); src.start(AC.currentTime + 0.03);
 }
 
 // Synthesised fallback "ahh": a breathy open vowel (voice + breath through the formants of "ah"),
@@ -711,7 +1011,7 @@ function ahh(ac, buf) {
   out.gain.setValueAtTime(LOUD, t + 0.45);                   // held "aah"
   out.gain.linearRampToValueAtTime(LOUD * .3, t + 1.05);     // then a long fade
   out.gain.linearRampToValueAtTime(0, t + dur);
-  out.connect(ac.destination);
+  out.connect(ac === AC && master ? master : ac.destination);
   const voice = ac.createOscillator(); voice.type = 'sawtooth';
   voice.frequency.setValueAtTime(172, t); voice.frequency.exponentialRampToValueAtTime(108, t + dur);
   const vg = ac.createGain();            // the voice gives way to breath as the sigh trails off
@@ -730,7 +1030,6 @@ function ahh(ac, buf) {
   const lg = ac.createGain(); lg.gain.value = .12; vg.connect(lp); lp.connect(lg); lg.connect(out);
   voice.start(t); breath.start(t); voice.stop(t + dur + .05); breath.stop(t + dur + .05);
 }
-
 // ---- sensors ----
 addEventListener('deviceorientation', e => {
   if (e.beta == null || e.gamma == null) return;
@@ -740,12 +1039,29 @@ addEventListener('deviceorientation', e => {
   gt[1] = Math.sin(b);
   gt[2] = -Math.cos(b) * Math.cos(c);
 });
-addEventListener('devicemotion', e => {            // a good shake builds the head
-  const a = e.acceleration; if (!a || a.x == null) return;
-  if (Math.hypot(a.x, a.y, a.z) > 13 && V > 0.02) {
+addEventListener('devicemotion', e => {
+  const a = e.acceleration;                         // a good shake builds the head
+  if (a && a.x != null && Math.hypot(a.x, a.y, a.z) > 13 && V > 0.02) {
     foamFrac = Math.min(.24, foamFrac + .006); fizz = Math.min(1, fizz + .15);
   }
+  // Sliding or jolting the phone shoves the liquid. "Effective gravity" is the reading with its sign
+  // flipped; iOS and Android disagree on that sign, so it is lined up with the tilt sensor first.
+  const ag = e.accelerationIncludingGravity;
+  if (!ag || ag.x == null || !sensorSeen) return;
+  let ex = -ag.x / 9.81, ey = ag.y / 9.81, ez = -ag.z / 9.81;
+  if (ex * gt[0] + ey * gt[1] + ez * gt[2] < 0) { ex = -ex; ey = -ey; ez = -ez; }
+  let iv = e.interval || 16; if (iv < 1) iv *= 1000;          // iOS reports seconds, the standard says ms
+  const w = Math.min(1, iv / 40), raw = [ex - gt[0], ey - gt[1], ez - gt[2]];
+  for (let k = 0; k < 3; k++) {
+    linRaw[k] += (raw[k] - linRaw[k]) * w;
+    const v = Math.abs(linRaw[k]) < .03 ? 0 : linRaw[k] - Math.sign(linRaw[k]) * .03;
+    lin[k] = Math.max(-.6, Math.min(.6, v * .8));
+  }
 });
+const needsAsk = () => {
+  const DOE = window.DeviceOrientationEvent;
+  return !!(DOE && typeof DOE.requestPermission === 'function');
+};
 async function askMotion() {
   const DOE = window.DeviceOrientationEvent, DME = window.DeviceMotionEvent;
   try {
@@ -758,8 +1074,9 @@ async function askMotion() {
 }
 
 // drag fallback
+const panelOpen = () => !panel.classList.contains('hide');
 stage.addEventListener('pointerdown', e => {
-  if (e.target.closest('button')) return;
+  if (panelOpen() || e.target.closest('button')) return;
   dragging = true; sx = e.clientX; sy = e.clientY; phi0 = phi; rho0 = rho;
 });
 addEventListener('pointermove', e => {
@@ -770,58 +1087,126 @@ addEventListener('pointermove', e => {
 addEventListener('pointerup', () => dragging = false);
 addEventListener('pointercancel', () => dragging = false);
 
+// ---- hints ----
+let hintTimer = 0, hintKey = '', sipSeen = false, extrasQueued = false, tipRepeated = false, tipShownOnce = false;
+function showHint(text, ms, key) {
+  hint.textContent = text; hint.classList.add('show'); hintKey = key || 'x';
+  clearTimeout(hintTimer); if (ms) hintTimer = setTimeout(() => hideHint(), ms);
+}
+function hideHint(key) {
+  if (key && hintKey !== key) return;
+  hint.classList.remove('show'); hintKey = ''; clearTimeout(hintTimer);
+}
+const tipText = () => sensorSeen ? 'Tip the top of the phone to your lips'
+  : motionDenied ? 'Tilt is off. Drag up to tip the glass' : 'Drag up to tip the glass';
+function onPourEnd() {
+  sipSeen = false; tipRepeated = false;
+  if (!tipShownOnce) { tipShownOnce = true; showHint(tipText(), 12000, 'tip'); }
+}
+function queueExtras() {          // once, after the first sip: the two things nobody would guess
+  extrasQueued = true;
+  const ok = () => started && V > 0.05 && !pouring && !panelOpen() && !hintKey;
+  if (sensorSeen) setTimeout(() => { if (ok()) showHint(style.flat ? 'Shake for more fizz' : 'Shake for a bigger head', 4000); }, 1500);
+  setTimeout(() => { if (ok() && refillBtn.classList.contains('show')) showHint('+ tops up your glass', 4000); }, 6500);
+}
+
 // ---- UI ----
-function beginPour() {
-  panel.classList.add('hide'); refillBtn.classList.add('show');
-  if (V === 0 && lctx) { lctx.clearRect(0, 0, W, H); lgrid.fill(0); }   // fresh glass
-  if (style.nitro) settle = 1;
-  pouring = true; pourT = 0; started = true; emptyShown = false;
-  if (!hintDone) {
-    hintDone = true;
-    setTimeout(() => {
-      hint.textContent = sensorSeen ? 'Tip the top of the phone to your lips'
-        : motionDenied ? 'Motion access is off \u2014 drag up to tip the glass'
-        : 'Drag up to tip the glass';
-      hint.classList.add('show');
-      setTimeout(() => hint.classList.remove('show'), 5500);
-    }, 1400);
-  }
-}
-function showEmpty() {
-  if (V > 0 || pouring) return;
-  $('title').textContent = 'Cheers.';
-  $('sub').textContent = 'That one went down well.';
-  pourBtn.textContent = 'Pour another';
-  refillBtn.classList.remove('show'); panel.classList.remove('hide');
-}
-let asked = false;
-pourBtn.addEventListener('click', async () => {
-  initAudio();                       // must happen inside the tap
-  if (!asked) { asked = true; motionDenied = !(await askMotion()); keepAwake(); }
-  beginPour();
-});
-refillBtn.addEventListener('click', () => { initAudio(); beginPour(); });
 const sws = document.querySelectorAll('.sw'), tabs = document.querySelectorAll('.tab');
+const swOf = key => document.querySelector(`.sw[data-s="${key}"]`);
+const labelOf = key => swOf(key).textContent.trim();
+const lastIn = {};
 function showGroup(grp) {
   tabs.forEach(t => t.setAttribute('aria-pressed', t.dataset.g === grp));
   sws.forEach(b => { b.hidden = b.dataset.g !== grp; });
 }
-tabs.forEach(t => t.addEventListener('click', () => showGroup(t.dataset.g)));
-sws.forEach(b => {
-  b.setAttribute('aria-pressed', STYLES[b.dataset.s] === style);
-  if (STYLES[b.dataset.s] === style) showGroup(b.dataset.g);
-  b.addEventListener('click', () => {
-    sws.forEach(o => o.setAttribute('aria-pressed', o === b));
-    style = STYLES[b.dataset.s];
-    try { localStorage.setItem('pint.style', b.dataset.s); } catch (e) {}
-  });
+function pick(key, save) {
+  pickKey = key; const grp = swOf(key).dataset.g; lastIn[grp] = key;
+  sws.forEach(o => o.setAttribute('aria-pressed', o.dataset.s === key));
+  showGroup(grp);
+  if (save) { try { localStorage.setItem('pint.style', key); } catch (e) {} }
+  refreshPanel();
+}
+function refreshPanel() {
+  const live = started && V > 0, same = pickKey === styleKey;
+  panel.classList.toggle('live', live);
+  pourBtn.textContent = !live ? (drunk ? 'Pour another' : 'Pour one')
+    : !same ? 'Pour ' + labelOf(pickKey) : (V >= FILL - .02 ? 'Back to my drink' : 'Top up');
+  emptyBtn.hidden = !live;
+  const cheers = drunk && !live;
+  $('title').textContent = cheers ? 'Cheers.' : 'Pint';
+  $('sub').textContent = motionDenied ? 'Tilt is off. Close and reopen Pint, then tap Allow. Or drag up on the glass to drink.'
+    : cheers ? 'That one went down well.' : 'Your phone is the glass. Tip it to your lips to drink.';
+  noteEl.textContent = (!asked && needsAsk()) ? 'Tap Allow when asked, so it can feel the tilt.' : '';
+  verEl.textContent = (cheers && navigator.standalone === false)
+    ? 'Full-screen glass: Share \u2192 Add to Home Screen' : VERSION;
+}
+function openPanel() {
+  refreshPanel(); panel.classList.remove('hide'); panel.inert = false; hideHint();
+  try { pourBtn.focus({ preventScroll: true }); } catch (e) {}
+}
+function closePanel() { panel.classList.add('hide'); panel.inert = true; }
+function updateControls() {       // the two floating buttons only show when the glass is upright and idle
+  const idle = started && !panelOpen() && !pouring && V > 0 && g[1] > .8;
+  menuBtn.classList.toggle('show', idle);
+  refillBtn.classList.toggle('show', idle && V < FILL - .02 && drainRate === 0);
+}
+function beginPour() {
+  closePanel();
+  if (V === 0) {                  // fresh glass
+    clearLace(); foamFrac = 0; settle = 0;
+    for (const b of bubbles) b.alive = false;
+  }
+  if (style.nitro) settle = Math.max(settle, Math.min(1, (FILL - V) / .5));
+  pouring = true; pourT = 0; started = true; emptyShown = false; waitingSigh = false; drunk = false;
+}
+function showEmpty() {
+  if (V > 0 || pouring) return;
+  drunk = true; pick(styleKey, false); openPanel();
+}
+let busy = false;
+pourBtn.addEventListener('click', async () => {
+  if (busy) return; busy = true;
+  try {
+    initAudio();                       // must happen inside the tap
+    if (!asked || motionDenied) { asked = true; motionDenied = !(await askMotion()); keepAwake(); }
+    const live = started && V > 0;
+    if (live && pickKey === styleKey) {            // same drink: top up, or just go back to it
+      closePanel(); if (V < FILL - .02) beginPour();
+    } else {
+      if (live) { V = 0; emptyShown = true; }      // a different drink means a fresh glass
+      styleKey = pickKey; style = STYLES[styleKey];
+      beginPour();
+    }
+  } finally { busy = false; }
 });
+refillBtn.addEventListener('click', () => { initAudio(); if (V < FILL - .02 && !pouring) beginPour(); });
+menuBtn.addEventListener('click', () => { initAudio(); pick(styleKey, false); openPanel(); });
+emptyBtn.addEventListener('click', () => {
+  V = 0; emptyShown = true; waitingSigh = false; pouring = false; clearLace(); refreshPanel();
+});
+panel.addEventListener('click', e => { if (e.target === panel && started && V > 0) closePanel(); });
+tabs.forEach(t => t.addEventListener('click', () => {
+  const grp = t.dataset.g;        // a tab always lands on a drink: the last one used there, else the first
+  pick(lastIn[grp] || document.querySelector(`.sw[data-g="${grp}"]`).dataset.s, true);
+}));
+sws.forEach(b => b.addEventListener('click', () => pick(b.dataset.s, true)));
+function setSound(mode) {
+  soundMode = mode; soundBtn.textContent = SOUND_LABEL[mode];
+  if (master && AC) master.gain.setTargetAtTime(mode === 'off' ? 0 : 1, AC.currentTime, .02);
+  try { localStorage.setItem('pint.sound', mode); } catch (e) {}
+}
+soundBtn.addEventListener('click', () => {
+  initAudio(); setSound(SOUND_MODES[(SOUND_MODES.indexOf(soundMode) + 1) % SOUND_MODES.length]);
+});
+soundBtn.textContent = SOUND_LABEL[soundMode];
+pick(styleKey, false);
 
 let lock = null;
 async function keepAwake() {
   try { if (navigator.wakeLock) lock = await navigator.wakeLock.request('screen'); } catch (e) {}
 }
-document.addEventListener('visibilitychange', () => { if (started && !document.hidden) keepAwake(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { wakeAudio(); if (started) keepAwake(); } });
+document.addEventListener('pointerdown', wakeAudio, true);
 document.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
 document.addEventListener('gesturestart', e => e.preventDefault());
 addEventListener('resize', layout);
